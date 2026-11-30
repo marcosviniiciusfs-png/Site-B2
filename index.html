@@ -10,6 +10,20 @@
   <meta property="og:description" content="Fale com a nossa equipe pelo WhatsApp.">
   <link rel="icon" type="image/jpeg" href="logo.jpg">
   <noscript><meta http-equiv="refresh" content="3;url=https://wa.me/557391954268"></noscript>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1401880388298715');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
   <style>
     :root {
       --ouro: #b8903f;
@@ -102,6 +116,7 @@
   </style>
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1401880388298715&ev=PageView&noscript=1"></noscript>
   <main>
     <img class="logo" src="logo.jpg" alt="Logo B2 Investimentos" width="168" height="168">
     <h1>B2 Investimentos</h1>
@@ -115,7 +130,7 @@
     <small>Se não abrir automaticamente, toque no botão acima.</small>
   </main>
   <script>
-    // Tempo para a página (e um futuro pixel do anúncio) carregar antes de redirecionar.
+    // Tempo para a página e o pixel da Meta carregarem antes de redirecionar.
     setTimeout(function () {
       window.location.replace(document.getElementById('whatsapp').href);
     }, 1500);
