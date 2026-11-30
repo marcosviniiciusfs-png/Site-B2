@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>B2 Investimentos | Atendimento pelo WhatsApp</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="B2 Investimentos">
+  <meta property="og:description" content="Fale com a nossa equipe pelo WhatsApp.">
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <noscript><meta http-equiv="refresh" content="3;url=https://wa.me/557391954268"></noscript>
+  <style>
+    :root {
+      --ouro: #b8903f;
+      --ouro-claro: #e6cd8b;
+      --ouro-escuro: #8a6a25;
+      --marinho: #0d2449;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: #fff;
+      color: var(--marinho);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      text-align: center;
+    }
+    /* Moldura dourada da tela */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 12px;
+      border: 1px solid var(--ouro-claro);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    main { width: 100%; max-width: 420px; padding: 16px 8px; }
+    .logo {
+      display: block;
+      width: 168px;
+      height: 168px;
+      margin: 0 auto 28px;
+      border-radius: 28px;
+      border: 3px solid var(--ouro);
+      box-shadow: 0 14px 34px rgba(138, 106, 37, .22);
+      object-fit: cover;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .divisor {
+      width: 90px;
+      height: 2px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, var(--ouro), transparent);
+    }
+    p { font-size: 1.05rem; line-height: 1.55; color: #4a5568; }
+    .progresso {
+      width: 220px;
+      height: 4px;
+      margin: 26px auto;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #f3ead3;
+    }
+    .progresso span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--ouro-escuro), var(--ouro-claro));
+      transform-origin: left;
+      animation: encher 1.5s ease-in-out forwards;
+    }
+    @keyframes encher { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .botao {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d9bb72, var(--ouro-claro) 45%, #c29a48);
+      color: var(--marinho);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(138, 106, 37, .25);
+    }
+    .botao:focus-visible { outline: 3px solid var(--marinho); outline-offset: 3px; }
+    .botao svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
+    small { display: block; margin-top: 16px; font-size: .85rem; color: #6b7280; }
+    @media (prefers-reduced-motion: reduce) { .progresso span { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="logo.jpg" alt="Logo B2 Investimentos" width="168" height="168">
+    <h1>B2 Investimentos</h1>
+    <div class="divisor"></div>
+    <p>Você está sendo direcionado para o nosso atendimento no WhatsApp.</p>
+    <div class="progresso" aria-hidden="true"><span></span></div>
+    <a class="botao" id="whatsapp" href="https://wa.me/557391954268">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-2.970.780.790-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.140c-.250-.120-1.460-.720-1.690-.800-.220-.080-.390-.120-.550.120-.160.250-.640.800-.780.970-.140.160-.290.180-.530.060-.250-.120-1.040-.380-1.980-1.220-.730-.650-1.230-1.460-1.370-1.700-.140-.250-.020-.380.110-.500.110-.110.250-.290.370-.430.120-.140.160-.250.250-.410.080-.160.040-.310-.020-.430-.060-.120-.550-1.330-.760-1.830-.200-.480-.400-.410-.550-.420h-.470c-.160 0-.430.060-.650.310-.220.250-.860.840-.860 2.050s.880 2.380 1 2.540c.120.160 1.730 2.640 4.190 3.700.590.250 1.040.400 1.400.520.590.190 1.120.160 1.540.100.470-.070 1.460-.600 1.660-1.180.210-.570.210-1.060.140-1.170-.060-.100-.220-.160-.470-.280z"/></svg>
+      Abrir o WhatsApp
+    </a>
+    <small>Se não abrir automaticamente, toque no botão acima.</small>
+  </main>
+  <script>
+    // Tempo para a página (e um futuro pixel do anúncio) carregar antes de redirecionar.
+    setTimeout(function () {
+      window.location.replace(document.getElementById('whatsapp').href);
+    }, 1500);
+  </script>
+</body>
+</html>
