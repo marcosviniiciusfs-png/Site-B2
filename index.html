@@ -21,7 +21,11 @@
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '1401880388298715');
-    fbq('track', 'PageView');
+    // O mesmo ID vai pelo pixel e pelo CAPI, para a Meta não contar o evento duas vezes.
+    window.idPageView = window.crypto && crypto.randomUUID
+      ? crypto.randomUUID()
+      : 'pv-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+    fbq('track', 'PageView', {}, { eventID: window.idPageView });
   </script>
   <!-- End Meta Pixel Code -->
   <style>
@@ -130,6 +134,37 @@
     <small>Se não abrir automaticamente, toque no botão acima.</small>
   </main>
   <script>
+    // Envia o PageView também pelo servidor (CAPI), sem atrasar o redirecionamento.
+    (function () {
+      var enviado = false;
+      function cookie(nome) {
+        var m = document.cookie.match(new RegExp('(?:^|; )' + nome + '=([^;]*)'));
+        return m ? m[1] : '';
+      }
+      function enviarCapi() {
+        if (enviado) return;
+        enviado = true;
+        var fbclid = new URLSearchParams(location.search).get('fbclid');
+        var corpo = JSON.stringify({
+          event_name: 'PageView',
+          event_id: window.idPageView,
+          url: location.href,
+          fbp: cookie('_fbp'),
+          fbc: cookie('_fbc') || (fbclid ? 'fb.1.' + Date.now() + '.' + fbclid : '')
+        });
+        try {
+          fetch('https://b2-capi.pages.dev/evento', {
+            method: 'POST', body: corpo, keepalive: true,
+            headers: { 'Content-Type': 'text/plain' }
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      // Espera o pixel criar o cookie _fbp; se a pessoa sair antes, envia na saída.
+      setTimeout(enviarCapi, 800);
+      window.addEventListener('pagehide', enviarCapi);
+      document.getElementById('whatsapp').addEventListener('click', enviarCapi);
+    })();
+
     // Tempo para a página e o pixel da Meta carregarem antes de redirecionar.
     setTimeout(function () {
       window.location.replace(document.getElementById('whatsapp').href);
